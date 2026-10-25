@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* ── Surfaces — cool near-white ────────────────── */
+    --paper-0: 255 255 255; /* card surface   #ffffff */
+    --paper-50: 248 249 252; /* page bg        #f8f9fc */
+    --paper-100: 241 243 249; /* sunken panel   #f1f3f9 */
+    --paper-200: 233 236 244; /* hairline soft  #e9ecf4 */
+    --paper-300: 225 229 239; /* hairline       #e1e5ef */
+    --paper-400: 203 209 224; /* hairline firm  #cbd1e0 */
+
+    /* ── Type ramp — slate ─────────────────────────── */
+    --ink-900: 15 23 42; /* headings      #0f172a */
+    --ink-800: 30 41 59; /* strong        #1e293b */
+    --ink-700: 51 65 85; /* body strong   #334155 */
+    --ink-500: 90 103 125; /* body          #5a677d */
+    --ink-400: 120 132 154; /* captions      #78849a */
+    --ink-300: 160 170 188; /* faint         #a0aabc */
+
+    /* ── Accent — indigo (named "pine" in classes) ── */
+    --pine-50: 238 242 255; /* #eef2ff */
+    --pine-100: 224 231 255; /* #e0e7ff */
+    --pine-300: 129 140 248; /* #818cf8 */
+    --pine-500: 79 70 229; /* #4f46e5 */
+    --pine-600: 67 56 202; /* #4338ca  accent text */
+    --pine-700: 55 48 163; /* #3730a3  button hover */
+
+    /* ── Semantic tokens ───────────────────────────── */
+    --bg: rgb(var(--paper-50));
+    --surface: rgb(var(--paper-0));
+    --sunk: rgb(var(--paper-100));
+    --line: var(--paper-300);
+    --line-soft: var(--paper-200);
+    --line-firm: var(--paper-400);
+    --text: rgb(var(--ink-900));
+    --muted: rgb(var(--ink-500));
+    --accent: rgb(var(--pine-500));
+
+    --wrap: 1200px;
+    --gut: clamp(1.25rem, 4vw, 3rem);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+    --scroll-track: rgb(var(--paper-100));
+    --scroll-thumb: rgb(var(--paper-400));
+    --scroll-thumb-hover: rgb(var(--ink-300));
+  }
+
+  /* ── Dark theme — set by the toggle via <html data-theme="dark"> ── */
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --paper-0: 20 24 36; /* card surface   #141824 */
+    --paper-50: 11 14 22; /* page bg        #0b0e16 */
+    --paper-100: 16 20 30; /* sunken panel   #10141e */
+    --paper-200: 30 36 52; /* hairline soft  #1e2434 */
+    --paper-300: 38 45 64; /* hairline       #262d40 */
+    --paper-400: 56 65 88; /* hairline firm  #384158 */
+
+    --ink-900: 238 241 248; /* headings      #eef1f8 */
+    --ink-800: 221 226 237; /* strong        #dde2ed */
+    --ink-700: 196 203 218; /* body strong   #c4cbda */
+    --ink-500: 152 161 180; /* body          #98a1b4 */
+    --ink-400: 120 130 150; /* captions      #788296 */
+    --ink-300: 88 97 116; /* faint         #586174 */
+
+    --pine-50: 30 27 75; /* #1e1b4b */
+    --pine-100: 49 46 129; /* #312e81 */
+    --pine-300: 129 140 248; /* #818cf8 */
+    --pine-500: 99 102 241; /* #6366f1 */
+    --pine-600: 165 180 252; /* #a5b4fc  accent text, lighter for contrast */
+    --pine-700: 79 70 229; /* #4f46e5  button hover */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--bg);
+    transition: background-color 0.25s ease, color 0.25s ease;
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(var(--pine-500) / 0.2);
+    color: var(--text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 8px;
+    border: 3px solid var(--scroll-track);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scroll-thumb-hover);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * One page measure for every section so all hairlines and headings share a
+   * single left edge — the foundation of the editorial grid.
+   */
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10;
+  }
+
+  /* Small caps label — muted, never accented. */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-ink-400;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply block h-[7px] w-[7px] shrink-0 bg-pine-500;
+  }
+
+  .section-title {
+    @apply font-display text-[1.9rem] font-medium leading-[1.1] tracking-[-0.02em] text-ink-900 sm:text-[2.4rem] lg:text-[2.75rem];
+  }
+
+  .card {
+    @apply rounded-lg border border-line bg-paper-0 transition duration-200;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-[2px] hover:border-paper-400 hover:shadow-[0_10px_30px_-22px_rgba(21,20,15,0.5)];
+  }
+
+  .panel {
+    @apply rounded-lg border border-line bg-paper-0;
+  }
+
+  .rule {
+    @apply h-px w-full bg-line;
+  }
+}
