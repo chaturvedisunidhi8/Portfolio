@@ -61,7 +61,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[60] overflow-y-auto bg-black/50 p-4 backdrop-blur-sm sm:p-6 md:p-10"
+      className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-black/50 p-4 backdrop-blur-sm sm:p-6 md:p-10"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -74,20 +74,33 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
-        className="mx-auto w-full max-w-3xl overflow-hidden rounded-lg border border-line bg-paper-0 shadow-[0_40px_100px_-30px_rgba(21,20,15,0.35)]"
+        className="mx-auto w-full max-w-3xl overflow-clip rounded-lg border border-line bg-paper-0 shadow-[0_40px_100px_-30px_rgba(21,20,15,0.35)]"
         initial={{ opacity: 0, scale: 0.98, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.99, y: 6 }}
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Close — zero-height sticky rail, so it stays reachable while the dialog scrolls */}
+        <div className="sticky top-0 z-10 h-0">
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close project details"
+            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-md border border-line bg-paper-0 text-ink-500 transition-colors hover:border-paper-400 hover:text-ink-900 sm:right-7 sm:top-7 sm:h-10 sm:w-10 coarse:h-11 coarse:w-11"
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
+
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-line p-6 sm:p-7">
+        <div className="border-b border-line p-6 sm:p-7">
           <div>
-            <p className="eyebrow">{project.tags.slice(0, 2).join(' · ')}</p>
+            <p className="eyebrow pr-14">{project.tags.slice(0, 2).join(' · ')}</p>
             <h3
               id="project-modal-title"
-              className="mt-4 font-display text-2xl font-medium tracking-[-0.02em] text-ink-900 sm:text-3xl"
+              className="mt-4 pr-14 font-display text-2xl font-medium tracking-[-0.02em] text-ink-900 sm:text-3xl"
             >
               {project.title}
             </h3>
@@ -97,15 +110,6 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               ))}
             </div>
           </div>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close project details"
-            className="shrink-0 rounded-md border border-line bg-paper-0 p-2.5 text-ink-500 transition-colors hover:border-paper-400 hover:text-ink-900"
-          >
-            <X size={18} aria-hidden="true" />
-          </button>
         </div>
 
         <div className="space-y-7 p-6 sm:p-7">

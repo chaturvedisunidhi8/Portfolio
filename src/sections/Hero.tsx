@@ -15,7 +15,7 @@ const SPECS: { label: string; value: string }[] = [
 export default function Hero() {
   return (
     <section id="home" aria-labelledby="hero-title" className="relative">
-      <div className="container-page pb-16 pt-28 sm:pt-36 lg:pb-20 lg:pt-44">
+      <div className="container-page pb-16 pt-28 sm:pt-36 lg:pb-20 lg:pt-44 [@media(max-height:500px)]:pt-24">
         {/* Spec-sheet rail: label · hairline */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -72,7 +72,7 @@ export default function Hero() {
             Download Resume
           </Button>
 
-          <span className="ml-1 flex items-center gap-2">
+          <span className="flex items-center gap-2 sm:ml-1">
             <Button
               href={links.github}
               variant="icon"
@@ -103,7 +103,7 @@ export default function Hero() {
         >
           {SPECS.map((spec) => (
             <div key={spec.label} className="bg-paper-0 px-5 py-4">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-400">
+              <dt className="font-mono text-[11px] uppercase sm:text-[10px] tracking-[0.2em] text-ink-400">
                 {spec.label}
               </dt>
               <dd className="mt-2 text-sm font-medium leading-snug text-ink-900">{spec.value}</dd>

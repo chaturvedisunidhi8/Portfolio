@@ -53,7 +53,7 @@ export default function About() {
                   key={fact.label}
                   className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line-soft py-3 first:border-t-0 first:pt-0"
                 >
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-400">
+                  <dt className="font-mono text-[11px] uppercase sm:text-[10px] tracking-[0.18em] text-ink-400">
                     {fact.label}
                   </dt>
                   <dd className="text-sm font-medium text-ink-900">{fact.value}</dd>

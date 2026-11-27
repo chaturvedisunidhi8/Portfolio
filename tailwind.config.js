@@ -61,5 +61,8 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    /* `coarse:` — touch screens only, so mouse-driven layouts keep their compact sizing. */
+    ({ addVariant }) => addVariant('coarse', '@media (pointer: coarse)'),
+  ],
 };

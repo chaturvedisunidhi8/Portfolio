@@ -23,6 +23,17 @@ export default function Navbar() {
 
   useLockBodyScroll(menuOpen);
 
+  /* Close the menu when the viewport reaches desktop nav width (e.g. rotating a phone),
+     otherwise it is hidden by CSS while the page stays scroll-locked. */
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const onChange = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener('change', onChange);
+    return () => desktop.removeEventListener('change', onChange);
+  }, []);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -57,7 +68,7 @@ export default function Navbar() {
         <nav aria-label="Main" className="container-page flex h-16 items-center justify-between">
           <a
             href="#home"
-            className="font-display text-[1.05rem] font-semibold tracking-[-0.01em] text-ink-900"
+            className="font-display text-[1.05rem] coarse:flex coarse:min-h-11 coarse:items-center font-semibold tracking-[-0.01em] text-ink-900"
             aria-label={`${profile.name} — back to top`}
           >
             {profile.name}
@@ -72,7 +83,7 @@ export default function Navbar() {
                   <a
                     href={`#${link.id}`}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`relative block px-3 py-2 text-sm transition-colors ${
+                    className={`relative block px-2 py-2 text-sm transition-colors coarse:py-3 lg:px-3 ${
                       isActive ? 'text-ink-900' : 'text-ink-500 hover:text-ink-900'
                     }`}
                   >
@@ -80,7 +91,7 @@ export default function Navbar() {
                     {isActive ? (
                       <motion.span
                         layoutId="nav-active-indicator"
-                        className="absolute inset-x-3 -bottom-0.5 h-[2px] bg-pine-500"
+                        className="absolute inset-x-2 -bottom-0.5 lg:inset-x-3 h-[2px] bg-pine-500"
                         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                       />
                     ) : null}
@@ -96,13 +107,13 @@ export default function Navbar() {
               onClick={toggle}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-              className="rounded-md border border-line bg-paper-0 p-2 text-ink-700 transition-colors hover:border-paper-400 hover:text-pine-600"
+              className="rounded-md border border-line bg-paper-0 p-2 text-ink-700 transition-colors hover:border-paper-400 hover:text-pine-600 coarse:flex coarse:h-11 coarse:w-11 coarse:items-center coarse:justify-center"
             >
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             <button
               type="button"
-              className="rounded-md border border-line bg-paper-0 p-2 text-ink-700 transition-colors hover:border-paper-400 md:hidden"
+              className="rounded-md border border-line bg-paper-0 p-2 text-ink-700 transition-colors hover:border-paper-400 coarse:flex coarse:h-11 coarse:w-11 coarse:items-center coarse:justify-center md:hidden"
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -122,7 +133,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line bg-paper-50 md:hidden"
+            className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto overscroll-contain border-t border-line bg-paper-50 md:hidden"
           >
             <div className="container-page flex flex-col py-4">
               {navLinks.map((link) => {

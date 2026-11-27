@@ -20,7 +20,7 @@ export function isPlaceholderLink(href: string): boolean {
 }
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition duration-200 focus-visible:outline-2';
+  'inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition duration-200 focus-visible:outline-2 coarse:min-h-11 coarse:min-w-11';
 
 const variants: Record<Variant, string> = {
   primary:

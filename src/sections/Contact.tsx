@@ -37,9 +37,11 @@ export default function Contact() {
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-400">Email</p>
           <a
             href={links.email}
-            className="mt-3 block break-all font-display text-[clamp(1.35rem,4.4vw,2.75rem)] font-medium leading-tight tracking-[-0.025em] text-ink-900 transition-colors hover:text-pine-600"
+            className="mt-3 block font-display [overflow-wrap:anywhere] text-[clamp(1.35rem,4.4vw,2.75rem)] font-medium leading-tight tracking-[-0.025em] text-ink-900 transition-colors hover:text-pine-600 coarse:py-2.5"
           >
-            {profile.email}
+            {/* prefer wrapping before the @ on narrow screens */}
+            {profile.email.split('@')[0]}
+            <wbr />@{profile.email.split('@')[1]}
           </a>
         </div>
       </Reveal>
@@ -55,7 +57,7 @@ export default function Contact() {
           const inner = (
             <>
               <span className="min-w-0">
-                <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-400">
+                <span className="flex items-center gap-2 font-mono text-[11px] uppercase sm:text-[10px] tracking-[0.2em] text-ink-400">
                   <Icon size={13} aria-hidden="true" />
                   {channel.label}
                 </span>
@@ -105,14 +107,14 @@ export default function Contact() {
           </span>
           <a
             href={`tel:${profile.phone.replace(/\s/g, '')}`}
-            className="inline-flex items-center gap-2 transition-colors hover:text-ink-900"
+            className="inline-flex items-center gap-2 transition-colors hover:text-ink-900 coarse:min-h-11"
           >
             <Phone size={14} className="text-pine-500" aria-hidden="true" />
             {profile.phone}
           </a>
           <a
             href={links.email}
-            className="inline-flex items-center gap-2 transition-colors hover:text-ink-900"
+            className="inline-flex items-center gap-2 transition-colors hover:text-ink-900 coarse:min-h-11"
           >
             <Mail size={14} className="text-pine-500" aria-hidden="true" />
             Contact by email

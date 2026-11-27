@@ -38,11 +38,11 @@ function ProblemSolution({ project, compact = false }: { project: Project; compa
   return (
     <div className="grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
       <div>
-        <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-pine-600">Problem</h4>
+        <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-pine-600 sm:text-[10px]">Problem</h4>
         <p className={`mt-2 ${bodyClass}`}>{project.problem}</p>
       </div>
       <div>
-        <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-400">Solution</h4>
+        <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-400 sm:text-[10px]">Solution</h4>
         <p className={`mt-2 ${bodyClass}`}>{project.solution}</p>
       </div>
     </div>
@@ -55,7 +55,7 @@ function CardActions({ project, onOpen }: { project: Project; onOpen: (id: strin
       <button
         type="button"
         onClick={() => onOpen(project.id)}
-        className="inline-flex items-center gap-2 rounded-md bg-pine-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-pine-700"
+        className="inline-flex items-center gap-2 rounded-md bg-pine-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-pine-700 coarse:min-h-11"
       >
         View details
         <ArrowRight size={15} aria-hidden="true" />
@@ -66,7 +66,7 @@ function CardActions({ project, onOpen }: { project: Project; onOpen: (id: strin
           href={project.live}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm text-ink-500 transition-colors hover:text-ink-900"
+          className="text-sm text-ink-500 transition-colors hover:text-ink-900 coarse:py-3"
         >
           Live demo
         </a>
@@ -131,7 +131,7 @@ export default function FeaturedProjects() {
                 <button
                   type="button"
                   onClick={() => open(highlight.id)}
-                  className="inline-flex items-center gap-2 rounded-md bg-pine-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-pine-700"
+                  className="inline-flex items-center gap-2 rounded-md bg-pine-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-pine-700 coarse:min-h-11"
                 >
                   View details
                   <ArrowRight size={15} aria-hidden="true" />
@@ -141,7 +141,7 @@ export default function FeaturedProjects() {
                     href={highlight.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-medium text-ink-700 transition-colors hover:text-ink-900"
+                    className="text-sm font-medium text-ink-700 transition-colors hover:text-ink-900 coarse:py-3"
                   >
                     Live demo
                   </a>
@@ -182,7 +182,7 @@ export default function FeaturedProjects() {
 
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {project.tags.map((tag) => (
-                    <TechBadge key={tag} className="!text-[10px]">
+                    <TechBadge key={tag} className="!text-[11px] sm:!text-[10px]">
                       {tag}
                     </TechBadge>
                   ))}

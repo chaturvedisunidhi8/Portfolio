@@ -29,7 +29,7 @@ export default function Experience() {
                       {job.company}
                     </h3>
                     {job.current ? (
-                      <span className="inline-flex items-center gap-1.5 rounded border border-pine-100 bg-pine-50 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-pine-600">
+                      <span className="inline-flex items-center gap-1.5 rounded border border-pine-100 bg-pine-50 px-2 py-0.5 font-mono text-[11px] uppercase sm:text-[10px] tracking-[0.14em] text-pine-600">
                         <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-pine-500" />
                         Current
                       </span>

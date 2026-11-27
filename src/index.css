@@ -92,7 +92,21 @@
     font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+  }
+
+  /*
+   * Very large monitors: the layout is rem-based, so raising the root size
+   * scales type, spacing and the page measure together. 1920px and below are untouched.
+   */
+  @media (min-width: 2200px) and (min-height: 1000px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  @media (min-width: 2560px) and (min-height: 1300px) {
+    html {
+      font-size: 125%;
+    }
   }
 
   ::selection {
@@ -146,7 +160,7 @@
 
   /* Small caps label — muted, never accented. */
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-ink-400;
+    @apply inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-ink-400 max-[374px]:tracking-[0.12em];
   }
 
   .eyebrow::before {

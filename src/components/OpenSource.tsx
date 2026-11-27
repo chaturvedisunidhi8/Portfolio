@@ -57,7 +57,7 @@ export default function OpenSource() {
             href={links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-w-0 items-center gap-2 break-all text-sm font-medium text-ink-700 transition-colors hover:text-pine-600"
+            className="inline-flex min-w-0 items-center gap-2 break-all text-sm font-medium text-ink-700 transition-colors hover:text-pine-600 coarse:min-h-11"
           >
             <Github size={15} aria-hidden="true" />
             github.com/{username}
@@ -98,7 +98,7 @@ export default function OpenSource() {
                   rel="noopener noreferrer"
                   className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 py-3.5 transition-colors"
                 >
-                  <span className="text-[0.95rem] font-medium text-ink-900 transition-colors group-hover:text-pine-600">
+                  <span className="min-w-0 text-[0.95rem] font-medium text-ink-900 transition-colors [overflow-wrap:anywhere] group-hover:text-pine-600">
                     {repo.name}
                   </span>
 
