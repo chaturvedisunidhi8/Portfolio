@@ -67,7 +67,7 @@ export default function Credentials() {
             ))}
           </ul>
 
-          <p className="mt-7 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-400">
+          <p className="mt-7 text-xs font-semibold text-ink-400">
             Also certified in
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">

@@ -16,9 +16,9 @@ export default function Experience() {
         {experience.map((job, i) => (
           <li key={job.company}>
             <Reveal delay={i * 0.06}>
-              <div className="grid gap-5 border-t border-line py-8 first:border-t-0 first:pt-0 lg:grid-cols-[15rem_1fr] lg:gap-12">
+              <div className="grid gap-3 border-t border-line py-8 first:border-t-0 first:pt-0 lg:grid-cols-[13rem_1fr] lg:items-baseline lg:gap-10">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink-400">
+                  <p className="text-xs font-semibold text-ink-400">
                     {job.period}
                   </p>
                 </div>
@@ -29,7 +29,7 @@ export default function Experience() {
                       {job.company}
                     </h3>
                     {job.current ? (
-                      <span className="inline-flex items-center gap-1.5 rounded border border-pine-100 bg-pine-50 px-2 py-0.5 font-mono text-[11px] uppercase sm:text-[10px] tracking-[0.14em] text-pine-600">
+                      <span className="inline-flex items-center gap-1.5 rounded border border-pine-100 bg-pine-50 px-2 py-0.5 text-xs font-semibold text-pine-600">
                         <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-pine-500" />
                         Current
                       </span>

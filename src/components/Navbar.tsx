@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, Moon, Sun, X } from 'lucide-react';
-import { navLinks } from '../data/nav';
+import { navLinks, pageHref, type PortfolioPage } from '../data/nav';
 import { profile } from '../data/profile';
-import { useActiveSection } from '../hooks/useActiveSection';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 import { useTheme } from '../hooks/useTheme';
 
-export default function Navbar() {
+export default function Navbar({ page }: { page: PortfolioPage }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const active = useActiveSection(navLinks.map((l) => l.id));
   const { theme, toggle } = useTheme();
 
   /* Scroll progress — hairline growing along the header's bottom edge */
@@ -67,9 +65,10 @@ export default function Navbar() {
 
         <nav aria-label="Main" className="container-page flex h-16 items-center justify-between">
           <a
-            href="#home"
+            href={pageHref('home')}
             className="font-display text-[1.05rem] coarse:flex coarse:min-h-11 coarse:items-center font-semibold tracking-[-0.01em] text-ink-900"
-            aria-label={`${profile.name} — back to top`}
+            aria-label={`${profile.name} — home`}
+            aria-current={page === 'home' ? 'page' : undefined}
           >
             {profile.name}
             <span className="text-pine-500">.</span>
@@ -77,12 +76,12 @@ export default function Navbar() {
 
           <ul className="hidden items-center gap-1 md:flex">
             {navLinks.map((link) => {
-              const isActive = active === link.id;
+              const isActive = page === link.id;
               return (
                 <li key={link.id}>
                   <a
-                    href={`#${link.id}`}
-                    aria-current={isActive ? 'true' : undefined}
+                    href={pageHref(link.id)}
+                    aria-current={isActive ? 'page' : undefined}
                     className={`relative block px-2 py-2 text-sm transition-colors coarse:py-3 lg:px-3 ${
                       isActive ? 'text-ink-900' : 'text-ink-500 hover:text-ink-900'
                     }`}
@@ -137,13 +136,13 @@ export default function Navbar() {
           >
             <div className="container-page flex flex-col py-4">
               {navLinks.map((link) => {
-                const isActive = active === link.id;
+                const isActive = page === link.id;
                 return (
                   <a
                     key={link.id}
-                    href={`#${link.id}`}
+                    href={pageHref(link.id)}
                     onClick={() => setMenuOpen(false)}
-                    aria-current={isActive ? 'true' : undefined}
+                    aria-current={isActive ? 'page' : undefined}
                     className={`border-b border-line-soft py-3.5 text-[0.95rem] transition-colors ${
                       isActive ? 'text-ink-900' : 'text-ink-500 hover:text-ink-900'
                     }`}

@@ -33,16 +33,16 @@ const PRINCIPLES = [
 
 function ProblemSolution({ project, compact = false }: { project: Project; compact?: boolean }) {
   const bodyClass = compact
-    ? 'text-xs leading-relaxed text-ink-500 line-clamp-2'
-    : 'text-sm leading-relaxed text-ink-500';
+    ? 'text-sm leading-relaxed text-ink-500'
+    : 'text-base leading-relaxed text-ink-500';
   return (
     <div className="grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
       <div>
-        <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-pine-600 sm:text-[10px]">Problem</h4>
+        <h4 className="text-xs font-semibold text-pine-600">Problem</h4>
         <p className={`mt-2 ${bodyClass}`}>{project.problem}</p>
       </div>
       <div>
-        <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-400 sm:text-[10px]">Solution</h4>
+        <h4 className="text-xs font-semibold text-ink-400">Solution</h4>
         <p className={`mt-2 ${bodyClass}`}>{project.solution}</p>
       </div>
     </div>
@@ -58,7 +58,6 @@ function CardActions({ project, onOpen }: { project: Project; onOpen: (id: strin
         className="inline-flex items-center gap-2 rounded-md bg-pine-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-pine-700 coarse:min-h-11"
       >
         View details
-        <ArrowRight size={15} aria-hidden="true" />
       </button>
 
       {isPlaceholderLink(project.live) ? null : (
@@ -94,8 +93,8 @@ export default function FeaturedProjects() {
       <Reveal>
         <article className="panel overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-2">
-            <div className="relative aspect-video overflow-hidden border-b border-line bg-paper-100 lg:aspect-auto lg:min-h-[400px] lg:border-b-0 lg:border-r">
-              <ProjectVisual kind={highlight.visual} />
+            <div className="relative aspect-video overflow-hidden border-b border-line bg-paper-100 lg:flex lg:items-center lg:aspect-auto lg:min-h-[400px] lg:border-b-0 lg:border-r">
+              <ProjectVisual kind={highlight.visual} className="lg:!h-auto" />
             </div>
 
             <div className="p-7 sm:p-9">
@@ -134,7 +133,6 @@ export default function FeaturedProjects() {
                   className="inline-flex items-center gap-2 rounded-md bg-pine-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-pine-700 coarse:min-h-11"
                 >
                   View details
-                  <ArrowRight size={15} aria-hidden="true" />
                 </button>
                 {isPlaceholderLink(highlight.live) ? null : (
                   <a
@@ -182,7 +180,7 @@ export default function FeaturedProjects() {
 
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {project.tags.map((tag) => (
-                    <TechBadge key={tag} className="!text-[11px] sm:!text-[10px]">
+                    <TechBadge key={tag}>
                       {tag}
                     </TechBadge>
                   ))}
@@ -224,7 +222,7 @@ export default function FeaturedProjects() {
           >
             {BACKBONE.map((stage, i) => (
               <li key={stage} className="flex items-center gap-2">
-                <span className="rounded border border-line bg-paper-0 px-2.5 py-1.5 font-mono text-[11px] text-ink-500">
+                <span className="rounded border border-line bg-paper-0 px-2.5 py-1.5 font-mono text-xs text-ink-500">
                   {stage}
                 </span>
                 {i < BACKBONE.length - 1 ? (

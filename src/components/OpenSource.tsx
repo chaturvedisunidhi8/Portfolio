@@ -44,10 +44,10 @@ export default function OpenSource() {
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           {user && !loading && !error ? (
             <>
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-400">
+              <span className="text-xs font-semibold text-ink-400">
                 <span className="text-ink-900">{user.public_repos}</span> repos
               </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-400">
+              <span className="text-xs font-semibold text-ink-400">
                 <span className="text-ink-900">{user.followers}</span> followers
               </span>
             </>

@@ -63,7 +63,7 @@ export default function Skills() {
                 <div className="grid gap-3 border-b border-line py-4 md:grid-cols-[13rem_1fr] md:items-center md:gap-10">
                   <dt className="flex items-center gap-2.5">
                     <Icon size={15} aria-hidden="true" className="shrink-0 text-pine-500" />
-                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-400">
+                    <span className="text-xs font-semibold text-ink-400">
                       {group.title}
                     </span>
                   </dt>

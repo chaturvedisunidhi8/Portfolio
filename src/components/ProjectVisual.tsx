@@ -41,7 +41,7 @@ function Grid() {
 
 function SceneLabel({ text }: { text: string }) {
   return (
-    <text x="24" y="34" className="fill-pine-600 font-mono" fontSize="12" letterSpacing="3">
+    <text x="24" y="34" className="fill-pine-600 font-sans font-medium" fontSize="14" letterSpacing="0.75">
       {text}
     </text>
   );
@@ -52,9 +52,9 @@ function FooterNote({ children }: { children: string }) {
     <text
       x="24"
       y="336"
-      className="fill-ink-400 font-mono"
-      fontSize="11"
-      letterSpacing="2"
+      className="fill-ink-400 font-sans font-medium"
+      fontSize="14"
+      letterSpacing="0.75"
     >
       {children}
     </text>
@@ -98,9 +98,9 @@ function Floorplan() {
           <text
             x={r.x + 14}
             y={r.y + 26}
-            className="fill-ink-400 font-mono"
-            fontSize="12"
-            letterSpacing="1.5"
+            className="fill-ink-400 font-sans font-medium"
+            fontSize="14"
+            letterSpacing="0.75"
           >
             {r.label}
           </text>
@@ -117,9 +117,9 @@ function Floorplan() {
         x="320"
         y="348"
         textAnchor="middle"
-        className="fill-ink-400 font-mono"
-        fontSize="11"
-        letterSpacing="2"
+        className="fill-ink-400 font-sans font-medium"
+        fontSize="14"
+        letterSpacing="0.75"
       >
         PLOT · ROOMS · CONSTRAINTS
       </text>
@@ -225,12 +225,12 @@ function Hospital() {
 
       {/* Pipeline strip */}
       <rect x="286" y="40" width="88" height="36" rx="18" fill="rgb(var(--ink-900) / 0.05)" stroke={INK_LINE} />
-      <text x="330" y="63" textAnchor="middle" className="fill-ink-700 font-mono" fontSize="11" letterSpacing="2">
+      <text x="330" y="63" textAnchor="middle" className="fill-ink-700 font-sans font-medium" fontSize="14" letterSpacing="0.75">
         INTENT
       </text>
 
       <rect x="286" y="120" width="88" height="36" rx="18" fill={ACCENT_FILL} stroke={ACCENT_LINE} />
-      <text x="330" y="143" textAnchor="middle" className="fill-pine-600 font-mono" fontSize="11" letterSpacing="2">
+      <text x="330" y="143" textAnchor="middle" className="fill-pine-600 font-sans font-medium" fontSize="14" letterSpacing="0.75">
         LLM
       </text>
 
@@ -241,7 +241,7 @@ function Hospital() {
         stroke="rgb(var(--ink-900) / 0.35)"
       />
       <ellipse cx="330" cy="214" rx="48" ry="13" fill="rgb(var(--ink-900) / 0.1)" stroke="rgb(var(--ink-900) / 0.35)" />
-      <text x="330" y="296" textAnchor="middle" className="fill-ink-400 font-mono" fontSize="11" letterSpacing="2">
+      <text x="330" y="296" textAnchor="middle" className="fill-ink-400 font-sans font-medium" fontSize="14" letterSpacing="0.75">
         DATABASE
       </text>
 
@@ -282,7 +282,7 @@ function Rag() {
           fill="rgb(var(--ink-900) / 0.16)"
         />
       ))}
-      <text x="119" y="262" textAnchor="middle" className="fill-ink-400 font-mono" fontSize="10" letterSpacing="1.5">
+      <text x="119" y="262" textAnchor="middle" className="fill-ink-400 font-sans font-medium" fontSize="14" letterSpacing="0.75">
         WEB / YOUTUBE
       </text>
 
@@ -294,7 +294,7 @@ function Rag() {
           <rect x="250" y={c.y + 22} width="30" height="5" rx="2.5" fill={ACCENT_FILL} />
         </g>
       ))}
-      <text x="272" y="252" textAnchor="middle" className="fill-ink-400 font-mono" fontSize="10" letterSpacing="1.5">
+      <text x="272" y="252" textAnchor="middle" className="fill-ink-400 font-sans font-medium" fontSize="14" letterSpacing="0.75">
         CHUNKS
       </text>
 
@@ -309,7 +309,7 @@ function Rag() {
           opacity="0.9"
         />
       ))}
-      <text x="372" y="240" textAnchor="middle" className="fill-ink-400 font-mono" fontSize="10" letterSpacing="1.5">
+      <text x="372" y="240" textAnchor="middle" className="fill-ink-400 font-sans font-medium" fontSize="14" letterSpacing="0.75">
         EMBEDDINGS
       </text>
 
@@ -321,7 +321,7 @@ function Rag() {
         stroke="rgb(var(--ink-900) / 0.35)"
       />
       <ellipse cx="500" cy="142" rx="44" ry="12" fill="rgb(var(--ink-900) / 0.1)" stroke="rgb(var(--ink-900) / 0.35)" />
-      <text x="500" y="236" textAnchor="middle" className="fill-ink-400 font-mono" fontSize="10" letterSpacing="1.5">
+      <text x="500" y="236" textAnchor="middle" className="fill-ink-400 font-sans font-medium" fontSize="14" letterSpacing="0.75">
         VECTOR STORE
       </text>
 
@@ -331,7 +331,7 @@ function Rag() {
         d="M604 134 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6 z"
         fill={ACCENT}
       />
-      <text x="604" y="236" textAnchor="middle" className="fill-ink-400 font-mono" fontSize="10" letterSpacing="1.5">
+      <text x="604" y="236" textAnchor="middle" className="fill-ink-400 font-sans font-medium" fontSize="14" letterSpacing="0.75">
         SUMMARY
       </text>
 

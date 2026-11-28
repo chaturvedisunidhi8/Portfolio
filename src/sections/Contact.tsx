@@ -34,7 +34,7 @@ export default function Contact() {
       {/* Primary channel — oversized link */}
       <Reveal>
         <div className="border-t border-line pt-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-400">Email</p>
+          <p className="text-xs font-semibold text-ink-400">Email</p>
           <a
             href={links.email}
             className="mt-3 block font-display [overflow-wrap:anywhere] text-[clamp(1.35rem,4.4vw,2.75rem)] font-medium leading-tight tracking-[-0.025em] text-ink-900 transition-colors hover:text-pine-600 coarse:py-2.5"
@@ -57,7 +57,7 @@ export default function Contact() {
           const inner = (
             <>
               <span className="min-w-0">
-                <span className="flex items-center gap-2 font-mono text-[11px] uppercase sm:text-[10px] tracking-[0.2em] text-ink-400">
+                <span className="flex items-center gap-2 text-xs font-semibold text-ink-400">
                   <Icon size={13} aria-hidden="true" />
                   {channel.label}
                 </span>

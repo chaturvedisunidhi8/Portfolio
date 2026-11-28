@@ -14,7 +14,7 @@ interface ProjectModalProps {
 
 function ModalHeading({ children }: { children: string }) {
   return (
-    <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-400">{children}</h4>
+    <h4 className="text-xs font-semibold text-ink-400">{children}</h4>
   );
 }
 
@@ -136,7 +136,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-2" aria-label="System architecture flow">
               {project.architecture.map((stage, i) => (
                 <li key={stage} className="flex items-center gap-2">
-                  <span className="rounded border border-line bg-paper-100 px-2.5 py-1.5 font-mono text-[11px] text-ink-500">
+                  <span className="rounded border border-line bg-paper-100 px-2.5 py-1.5 font-mono text-xs text-ink-500">
                     {stage}
                   </span>
                   {i < project.architecture.length - 1 ? (

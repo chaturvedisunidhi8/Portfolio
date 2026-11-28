@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Download, Github, Linkedin, Mail } from 'lucide-react';
 import Button from '../components/Button';
+import { pageHref } from '../data/nav';
 import { links, profile } from '../data/profile';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -15,7 +16,7 @@ const SPECS: { label: string; value: string }[] = [
 export default function Hero() {
   return (
     <section id="home" aria-labelledby="hero-title" className="relative">
-      <div className="container-page pb-16 pt-28 sm:pt-36 lg:pb-20 lg:pt-44 [@media(max-height:500px)]:pt-24">
+      <div className="container-page pb-16 pt-10 sm:pt-12 lg:pb-20 lg:pt-14 [@media(max-height:500px)]:pt-8">
         {/* Spec-sheet rail: label · hairline */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -58,7 +59,7 @@ export default function Hero() {
           className="mt-9 flex flex-wrap items-center gap-3"
         >
           <Button
-            href="#projects"
+            href={pageHref('projects')}
             icon={<ArrowRight size={15} aria-hidden="true" />}
           >
             View projects
@@ -103,7 +104,7 @@ export default function Hero() {
         >
           {SPECS.map((spec) => (
             <div key={spec.label} className="bg-paper-0 px-5 py-4">
-              <dt className="font-mono text-[11px] uppercase sm:text-[10px] tracking-[0.2em] text-ink-400">
+              <dt className="text-xs font-semibold text-ink-400">
                 {spec.label}
               </dt>
               <dd className="mt-2 text-sm font-medium leading-snug text-ink-900">{spec.value}</dd>

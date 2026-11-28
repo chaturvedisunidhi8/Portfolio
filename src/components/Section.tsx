@@ -19,7 +19,7 @@ export default function Section({
       id={id}
       className={`relative ${rule ? 'border-t border-line' : ''} ${className}`}
     >
-      <div className="container-page py-16 sm:py-20 lg:py-24">{children}</div>
+      <div className="container-page pb-16 pt-8 sm:pb-20 sm:pt-10 lg:pb-24 lg:pt-12">{children}</div>
     </section>
   );
 }

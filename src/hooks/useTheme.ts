@@ -17,7 +17,7 @@ export function useTheme() {
     root.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#0b0e16' : '#f8f9fc');
+      ?.setAttribute('content', theme === 'dark' ? '#141b20' : '#f7f9fa');
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch {

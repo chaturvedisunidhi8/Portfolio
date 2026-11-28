@@ -1,8 +1,8 @@
 /**
  * Editorial palette (light + dark).
- *  paper — surfaces / background tints (warm off-white)
+ *  paper — surfaces and background tints
  *  ink   — type ramp (near-black → muted)
- *  pine  — the single accent (currently indigo), used sparingly for links, marks and the primary CTA
+ *  pine  — the teal accent, used sparingly for links, marks and the primary CTA
  *
  * Values are rgb triplets defined in src/index.css so the theme stays
  * swappable from one place; dark values live under [data-theme="dark"].
@@ -15,7 +15,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        display: ['Fraunces', 'Georgia', 'Times New Roman', 'serif'],
+        display: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
